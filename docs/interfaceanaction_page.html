@@ -114,13 +114,13 @@ $(function() {
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Function  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">onNegotiate(planning:boolean; agentObject:reference; interfaceObject:reference) : integer  </td><td class="markdownTableBodyNone">Called during negotiation, if planning is true this is done during planning and all runtime variables might not be updated  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="#onnegotiate">onNegotiate</a>(planning:boolean; agentObject:reference; interfaceObject:reference) : integer  </td><td class="markdownTableBodyNone">Called during negotiation, if planning is true this is done during planning and all runtime variables might not be updated  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">onBook(a:reference; i:reference) : boolean  </td><td class="markdownTableBodyNone">Called when asked to book  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="#onbook">onBook</a>(a:reference; i:reference) : boolean  </td><td class="markdownTableBodyNone">Called when asked to book  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">onOverlap : boolean  </td><td class="markdownTableBodyNone">Called to check for overlap  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="#onoverlap">onOverlap</a> : boolean  </td><td class="markdownTableBodyNone">Called to check for overlap  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">onQueue() : boolean  </td><td class="markdownTableBodyNone">Called before negotiation to preprocess the queue  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="#onqueue">onQueue()</a> : boolean  </td><td class="markdownTableBodyNone">Called before negotiation to preprocess the queue  </td></tr>
 </table>
 <p><br  />
  </p><dl class="section note"><dt>Note</dt><dd>onNegotiate on an interface is called before onNegotiate is called on each <a class="el" href="processplanaction_page.html">skill</a> on the same interface. If onNegotiate does not return a value &gt;=0 the call to each skill is ignored. The returned value from onNegotiate for an interface is included in total cost during negotiation.</dd></dl>
@@ -129,23 +129,41 @@ The procedures of an interface (they must be declared as procedures) and are opt
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Procedure  </th><th class="markdownTableHeadNone">Description  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">onAttach(i:reference)  </td><td class="markdownTableBodyNone">Called when an interface has been attached  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="#onattach">onAttach</a>(i:reference)  </td><td class="markdownTableBodyNone">Called when an interface has been attached  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">onDetach(i:reference)  </td><td class="markdownTableBodyNone">Called when an interface has bee detached  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="#ondetach">onDetach</a>(i:reference)  </td><td class="markdownTableBodyNone">Called when an interface has bee detached  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">onTransfer(i:reference)  </td><td class="markdownTableBodyNone">Called when post action transfered is executed  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="#ontransfer">onTransfer</a>(i:reference)  </td><td class="markdownTableBodyNone">Called when post action transfered is executed  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">onUnbook(a:reference; i:reference)  </td><td class="markdownTableBodyNone">Called when asked to unbook  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="#onunbook">onUnbook</a>(a:reference; i:reference)  </td><td class="markdownTableBodyNone">Called when asked to unbook  </td></tr>
 </table>
 <p><br  />
 Each function or procedure can be overloaded to replace the built in default mechanism.</p>
 <p><br  />
 </p><div class="dotgraph">
 <img src="dot_inline_dotgraph_3.png" alt="dot_inline_dotgraph_3.png" border="0" usemap="#dot_inline_dotgraph_3.map"/>
+<map name="dot_inline_dotgraph_3.map" id="dot_inline_dotgraph_3.map"><area shape="rect" href="interfaceanaction_page.html#interface_constructor" title="P Constructor()" alt="" coords="440,5,573,53"/>
+<area shape="rect" href="interfaceanaction_page.html#onqueue" title="P Result:=onQueue()" alt="" coords="758,197,933,245"/>
+<area shape="rect" href="interfaceanaction_page.html#onnegotiate" title="P Result:=onNegotiate(instance:boolean, a:reference, i:reference)" alt="" coords="151,293,647,341"/>
+<area shape="rect" href="interfaceanaction_page.html#onoverlap" title="P Result:=onOverlap()" alt="" coords="775,293,961,341"/>
+<area shape="rect" href="interfaceanaction_page.html#onbook" title="P Result:=onBook(a:reference;i:reference)" alt="" coords="1082,293,1411,341"/>
+<area shape="rect" href="interfaceanaction_page.html#onunbook" title="P Result:=onUnbook(a:reference; i:reference)" alt="" coords="1538,293,1891,341"/>
+<area shape="rect" href="interfaceanaction_page.html#onattach" title="P onAttach(i:reference)" alt="" coords="126,197,317,245"/>
+<area shape="rect" href="interfaceanaction_page.html#ondetach" title="P onDetach(i:reference)" alt="" coords="443,197,637,245"/>
+</map>
 </div>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
 Procedures</h1>
-<h2 class="doxsection"><a class="anchor" id="onatach"></a>
+<h2 class="doxsection"><a class="anchor" id="interface_constructor"></a>
+Constructor</h2>
+<p>The constructor for an Interface is executed once when the interface starts. It runs only a single time and can be used to initialize variables, or perform other one-time setup tasks.</p>
+<div class="fragment"><div class="line">Program Constructor;</div>
+<div class="line"> </div>
+<div class="line">// Constructor</div>
+<div class="line">begin</div>
+<div class="line">    writeln(&#39;Interface &#39;, this.name, &#39; started.&#39;);</div>
+<div class="line">end.</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="onattach"></a>
 onAttach</h2>
 <p>The onAttach procedure is called when the interface is attached to another interface.</p>
 <div class="fragment"><div class="line">procedure onAttach(i:reference);</div>

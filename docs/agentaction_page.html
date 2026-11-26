@@ -138,6 +138,15 @@ State Entry Behavior</h1>
 <p>These procedures are not predefined. Instead, they can be implemented by the user within the <span class="tt">AgentAction</span> class as custom methods.</p>
 <div class="dotgraph">
 <img src="dot_inline_dotgraph_1.png" alt="dot_inline_dotgraph_1.png" border="0" usemap="#dot_inline_dotgraph_1.map"/>
+<map name="dot_inline_dotgraph_1.map" id="dot_inline_dotgraph_1.map"><area shape="rect" href="agentaction_page.html#agent_constructor" title="Init" alt="" coords="353,27,425,75"/>
+<area shape="rect" href="agentaction_page.html#agent_constructor" title="P Constructor()" alt="" coords="473,27,607,75"/>
+<area shape="rect" href="agentaction_page.html#onDepot" title="P onDepot()" alt="" coords="474,124,584,172"/>
+<area shape="rect" href="agentaction_page.html#onDeploy" title="P onDeploy()" alt="" coords="475,242,594,290"/>
+<area shape="rect" href="" title="P onUnDeploy()" alt="" coords="404,486,545,534"/>
+<area shape="rect" href="agentaction_page.html#onfinished" title="P onFinished()" alt="" coords="302,701,431,749"/>
+<area shape="rect" href="agentaction_page.html#onfailed" title="P onFailed()" alt="" coords="124,486,236,534"/>
+<area shape="rect" href="agentaction_page.html#onstop" title="P onStop()" alt="" coords="208,799,307,847"/>
+</map>
 </div>
 <dl class="section note"><dt>Note</dt><dd>* onManaged() is only called for parts with ControlMode set to Managed and overrides the default behavior of a Part to execute the goal chart.</dd></dl>
 <p><br  />
@@ -211,9 +220,9 @@ onRun (agent)</h2>
 <div class="line">begin</div>
 <div class="line">    writeln(&#39;Agent &#39;, agent.name, &#39; is now Running&#39;);</div>
 <div class="line">end.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="onfail"></a>
-onFail</h2>
-<p>The onFail procedure is called once if the agent enters the Failed state.</p>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="onfailed"></a>
+onFailed</h2>
+<p>The onFailed procedure is called once if the agent enters the Failed state.</p>
 <div class="fragment"><div class="line">Program Part;</div>
 <div class="line"> </div>
 <div class="line">procedure onFailed;</div>
@@ -246,6 +255,59 @@ onStop</h2>
 <div class="line">procedure onStop;</div>
 <div class="line">begin</div>
 <div class="line">    writeln(&#39;Agent &#39;, agent.name, &#39; is done&#39;);</div>
+<div class="line">end.</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="onmanaged"></a>
+onManaged</h2>
+<p>When a <em>part</em> agent has its <b>ControlMode</b> set to <b>MANAGED</b>, the onManaged() procedure is called continuously during the running phase. In this mode, the part agent's default autonomous behavior is disabled. Instead of automatically executing the goals defined in its goal chart, the part agent delegates control to the user-defined onManaged() procedure.</p>
+<p>This allows the programmer to implement custom behavior for the <em>part</em> agent, including deciding which goals to execute, in what order, and under which conditions. The programmer is also responsible for managing the execution of these goals.</p>
+<p>The return value of onManaged() determines the next state of the part agent:</p><ul>
+<li>DONE – The part agent is considered finished and will be undeployed to the Finished state.</li>
+<li>FAILED – The part agent is considered to have failed and will be undeployed to the Failed state.</li>
+<li>RUNNING – The part agent remains in the running state, and onManaged() will be called again to handle the next step.</li>
+</ul>
+<p>The following example demonstrates a simple implementation where onManaged() attempts to fulfill all goals sequentially, following the order in which they appear in the modelling tree. onManaged should return processplan.done. Note: In the example, all goals are processed within a single loop. Therefore, DONE should be returned once the loop has completed, indicating that the part agent has finished its work.</p>
+<div class="fragment"><div class="line">Program Part;</div>
+<div class="line"> </div>
+<div class="line">$i &#39;system:ontology.inc&#39;</div>
+<div class="line"> </div>
+<div class="line">var Goals: array [ 1 .. 2 ] of Goal; </div>
+<div class="line">var item : Goal;</div>
+<div class="line"> </div>
+<div class="line">define resource : interface;</div>
+<div class="line">begin</div>
+<div class="line">end;</div>
+<div class="line"> </div>
+<div class="line">function onManaged() : integer;</div>
+<div class="line">begin</div>
+<div class="line">    // Get the goal relation</div>
+<div class="line">    if not getrelation(this.ID, Goals, &#39;Goals&#39;) then</div>
+<div class="line">        error(&#39;Unable to map Goals&#39;);</div>
+<div class="line">    </div>
+<div class="line">    // For each goal for the part agent</div>
+<div class="line">    foreach item in Goals do</div>
+<div class="line">    begin</div>
+<div class="line">        // Check if goal should be solved</div>
+<div class="line">        if not item.Failed AND not item.Fulfilled then  begin</div>
+<div class="line">            // Remove any demand of skills and add our new demand</div>
+<div class="line">            resource.clearfunctions();</div>
+<div class="line">            abstractaddfunction(resource, item.processplanname);</div>
+<div class="line"> </div>
+<div class="line">            // Set correct name of the defined abstract interface</div>
+<div class="line">            // the name is used during negotiation</div>
+<div class="line">            abstractname(resource, item.interface);</div>
+<div class="line">            </div>
+<div class="line">            // Negotiate and book a remote interface</div>
+<div class="line">            resource.negotiateandbook();</div>
+<div class="line">            </div>
+<div class="line">            // Run the desired skill on the reemote agent interface</div>
+<div class="line">            abstractcall(resource, item.processplanname);</div>
+<div class="line">            </div>
+<div class="line">            // Unbook the remote interface</div>
+<div class="line">            resource._unbook();</div>
+<div class="line">        end;</div>
+<div class="line">    end;</div>
+<div class="line"> </div>
+<div class="line">    onManaged:=processplan.done;</div>
 <div class="line">end.</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 Preconditions</h1>

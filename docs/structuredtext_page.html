@@ -119,7 +119,7 @@ Introduction</h1>
 <div class="line">Begin</div>
 <div class="line">  writeln(&#39;Hello World&#39;);</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md220"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md224"></a>
 Understanding the code</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -136,7 +136,7 @@ Understanding the code</h2>
 <td class="markdownTableBodyNone">End.  </td><td class="markdownTableBodyNone">Marks the end of the program.  </td></tr>
 </table>
 <p>In the following section, the overall structure of the language is explained.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md221"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md225"></a>
 The overall structure in a program</h1>
 <p>A program consists of the following sections:</p><ul>
 <li><a class="el" href="#program">Program name</a> (optional)</li>
@@ -270,7 +270,7 @@ Interface</h2>
 <li><a class="el" href="#static">Static</a></li>
 </ul>
 <p>All abstract interfaces expose some static and some asynchronous functions. The asynchronous functions start with an underscore _. For more details see the section <a class="el" href="negotiation_page.html">interfaces and negotiation</a>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md222"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md226"></a>
 Asynchronous functions</h3>
 <h4 class="doxsection"><a class="anchor" id="_book"></a>
 _book</h4>
@@ -284,7 +284,7 @@ _isbookedbyme</h4>
 <h4 class="doxsection"><a class="anchor" id="__isbooked"></a>
 _isbooked</h4>
 <p><em>abstractinterface</em>._isbooked() will return done if the remote interface is booked by anyone. See <a class="el" href="negotiation_page.html#async_isbooked">_isbooked()</a></p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md223"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md227"></a>
 Static functions</h3>
 <h4 class="doxsection"><a class="anchor" id="clearfunctions"></a>
 clearfunctions</h4>
@@ -531,13 +531,13 @@ Overriding ontology functions and procedures</h2>
 <p>Some objects in the <a class="el" href="ontology_page.html#ontology_introduction">ontology</a> have predefined functions (actions) that can be overridden, either as <a class="el" href="processplanaction_page.html">processplan actions</a>, <a class="el" href="interfaceanaction_page.html">interface actions</a> or as <a class="el" href="agentaction_page.html">agent actions</a>.</p>
 <p>To override a function and implement your own behavior, simply define a procedure or function with the same name in your code.</p>
 <p><a class="el" href="processplanaction_page.html">Processplan action</a></p><ul>
-<li>onnegotiate_pp</li>
+<li><a class="el" href="processplanaction_page.html#onnegotiate_pp">onNegotiate</a></li>
 <li><a class="el" href="processplanaction_page.html#onrun_pp">onRun (processplan)</a></li>
 <li><a class="el" href="processplanaction_page.html#onfinished_pp">onFinished</a></li>
 <li><a class="el" href="processplanaction_page.html#onoverlap_pp">onOverlap</a></li>
 </ul>
 <p><a class="el" href="interfaceanaction_page.html">Interface action</a></p><ul>
-<li>onattach</li>
+<li><a class="el" href="interfaceanaction_page.html#onattach">onAttach</a></li>
 <li><a class="el" href="interfaceanaction_page.html#ondetach">onDetach</a></li>
 <li><a class="el" href="interfaceanaction_page.html#onnegotiate">onNegotiate</a></li>
 <li><a class="el" href="interfaceanaction_page.html#onoverlap">onOverlap</a></li>
@@ -550,7 +550,7 @@ Overriding ontology functions and procedures</h2>
 <li><a class="el" href="agentaction_page.html#onDeploy">onDeploy</a></li>
 <li><a class="el" href="agentaction_page.html#Running">Running</a></li>
 <li><a class="el" href="agentaction_page.html#onrun">onRun (agent)</a></li>
-<li><a class="el" href="agentaction_page.html#onfail">onFail</a></li>
+<li><a class="el" href="agentaction_page.html#onfailed">onFailed</a></li>
 <li><a class="el" href="agentaction_page.html#onundeploy">onUndeploy</a></li>
 <li><a class="el" href="agentaction_page.html#onfinished">onFinished</a></li>
 <li><a class="el" href="agentaction_page.html#activate">Activate</a></li>
@@ -565,7 +565,7 @@ Main program block</h2>
 <span class="tt"> begin <br  />
     [code] <br  />
 end. </span> <br  />
-<b>Description:</b> Programs can have a main program block (optional) and for most objects this is the constructor that will be called when the object is initialised. When used the main program block must be defined at the end of the program file. The main program block starts at <span class="tt">begin</span> and ends at <span class="tt">end</span>. Note that the main program block ends with a period (.). <br  />
+<b>Description:</b> Programs can have a main program block (optional) and for most objects this is the constructor that will be called when the object is initialised. When used the main program block must be defined at the end of the program file. The main program block starts at <span class="tt">begin</span> and ends at <span class="tt">end</span>. Note that the main program block ends with a period (.). Include files cannot have a main program block. <br  />
 <b>Example:</b> <br  />
 </p><div class="fragment"><div class="line">Program HelloWorld;</div>
 <div class="line">{ Program to write Hello World! on the console }</div>
@@ -573,7 +573,7 @@ end. </span> <br  />
 <div class="line">  writeln(&#39;Hello World!&#39;);</div>
 <div class="line">End.</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md224"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md228"></a>
 Control structures</h1>
 <p>The following control structures exist:</p><ul>
 <li><a class="el" href="#while">while</a></li>
@@ -882,12 +882,12 @@ parallel</h2>
 <div class="line"> </div>
 <div class="line">end. </div>
 </div><!-- fragment --><hr  />
- <h1 class="doxsection"><a class="anchor" id="autotoc_md225"></a>
+ <h1 class="doxsection"><a class="anchor" id="autotoc_md229"></a>
 Operators</h1>
 <p>Operators define computations, comparisons, boolean logic, and state updates in expressions.</p>
 <p>The following operators exist: <br  />
  </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md226"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md230"></a>
 Arithmetic</h2>
 <p>Arithmetic operators perform numeric computations on numeric operands and produce a numeric result. However, it is also possible to use addition (+) to merge strings.</p>
 <table class="markdownTable">
@@ -907,7 +907,7 @@ Arithmetic</h2>
 <td class="markdownTableBodyLeft">Modulus  </td><td class="markdownTableBodyLeft">mod  </td></tr>
 </table>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md227"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md231"></a>
 Assignment</h2>
 <p>Assign values to variables.</p>
 <table class="markdownTable">
@@ -931,7 +931,7 @@ Assignment</h2>
 <div class="line">end.</div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>Assignment is an expression and yields the assigned value. This allows chained assignments such as a := b := c := 1.</dd></dl>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md228"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md232"></a>
 Relations</h2>
 <p>Compare two values and produce a Boolean result.</p>
 <table class="markdownTable">
@@ -951,7 +951,7 @@ Relations</h2>
 <td class="markdownTableBodyLeft">Not equal  </td><td class="markdownTableBodyLeft">&lt;&gt;  </td></tr>
 </table>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md229"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md233"></a>
 Logical</h2>
 <p>Combine or negate Boolean expressions and produce a Boolean result.</p>
 <table class="markdownTable">
@@ -989,7 +989,7 @@ Logical</h2>
 </table>
 <dl class="section note"><dt>Note</dt><dd>Will only operate on integers.</dd></dl>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md231"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md235"></a>
 Object</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -998,7 +998,7 @@ Object</h2>
 <td class="markdownTableBodyLeft">Access member operator  </td><td class="markdownTableBodyLeft">.  </td></tr>
 </table>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md232"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md236"></a>
 Array</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -1007,7 +1007,7 @@ Array</h2>
 <td class="markdownTableBodyLeft">Index operator  </td><td class="markdownTableBodyLeft">[ ]  </td></tr>
 </table>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md233"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md237"></a>
 Types</h1>
 <p>The following types exist:</p><ul>
 <li><a class="el" href="#real">REAL</a></li>
@@ -1124,9 +1124,9 @@ Example:</p>
 <div class="line">    writeln(&#39;Negotiate with agent &#39;, agentObject.name, &#39; on interface &#39;, interfaceObject.name);</div>
 <div class="line">end.</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md234"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md238"></a>
 Procedures</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md235"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md239"></a>
 Input and output</h2>
 <h3 class="doxsection"><a class="anchor" id="writeln"></a>
 writeln</h3>
@@ -1182,7 +1182,7 @@ readln</h3>
 <div class="line">        writeln(&#39;wrong menu&#39;);</div>
 <div class="line">end.</div>
 </div><!-- fragment --><hr  />
- <h2 class="doxsection"><a class="anchor" id="autotoc_md236"></a>
+ <h2 class="doxsection"><a class="anchor" id="autotoc_md240"></a>
 Abstract Interface Functions</h2>
 <h3 class="doxsection"><a class="anchor" id="abstractname"></a>
 abstractname</h3>
@@ -1253,6 +1253,54 @@ abstractfind</h3>
 <div class="line">    example.y:=2;</div>
 <div class="line">    example.run();  </div>
 <div class="line">end.</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="abstractcost"></a>
+abstractcost</h3>
+<p><b>Function:</b> abstractcost <br  />
+<b>Syntax:</b> <span class="tt"> abstractcost(&lt;interface&gt;]) : integer </span> <br  />
+<b>Description:</b> Will get the total cost to call all planed skills on the abstract interface &lt;interface&gt;. The cost will only include the skills used by the abstract &lt;interface&gt;. If the &lt;interface&gt; is not negotiated the cost returned is 0.<br  />
+<b>Return</b> <b>value:</b> the total cost. <br  />
+<b>Example:</b> </p><div class="fragment"><div class="line">abstract aResource : interface;</div>
+<div class="line"> </div>
+<div class="line">begin</div>
+<div class="line">    aResource.S1();</div>
+<div class="line">    aResource.S2();</div>
+<div class="line">    writeln(&#39;The cost to execute S1 and S2 is &#39;, abstractcost(aResource));</div>
+<div class="line">    </div>
+<div class="line">end.</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="abstractaddfunction"></a>
+abstractaddfunction</h3>
+<p><b>Function:</b> abstractaddfunction <br  />
+<b>Syntax:</b> <span class="tt"> abstractaddfunction(&lt;interface&gt;, &lt;string_function1&gt; [, &lt;string_function12&gt;, ...]) : boolean </span> <br  />
+<b>Description:</b> Will add the function names as skills to the abstract &lt;interface&gt;<br  />
+ <b>Return</b> <b>value:</b> true if it was possible to add the functions. <br  />
+<b>Example:</b> </p><div class="fragment"><div class="line">define handle example : interface;</div>
+<div class="line">begin</div>
+<div class="line">    var x, y : integer;</div>
+<div class="line">end;</div>
+<div class="line"> </div>
+<div class="line">begin</div>
+<div class="line"> </div>
+<div class="line">    example.abstractaddfunction(&#39;run&#39;);</div>
+<div class="line">    example.negotiateandbook(); </div>
+<div class="line">    example.abstractcall(&#39;run&#39;);</div>
+<div class="line">end.</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="abstractcall"></a>
+abstractcall</h3>
+<p><b>Function:</b> abstractcall <br  />
+<b>Syntax:</b> <span class="tt"> abstractcall(&lt;interface&gt;, &lt;string_function&gt;) : integer </span> <br  />
+<b>Description:</b> Will call the function names as a skills on the abstract &lt;interface&gt;<br  />
+ <b>Return</b> <b>value:</b> integer as process return value. <br  />
+<b>Example:</b> </p><div class="fragment"><div class="line">define handle example : interface;</div>
+<div class="line">begin</div>
+<div class="line">    var x, y : integer;</div>
+<div class="line">end;</div>
+<div class="line"> </div>
+<div class="line">begin</div>
+<div class="line"> </div>
+<div class="line">    example.abstractaddfunction(&#39;run&#39;);</div>
+<div class="line">    example.negotiateandbook(); </div>
+<div class="line">    example.abstractcall(&#39;run&#39;);</div>
+<div class="line">end.</div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="ignorebooked"></a>
 ignorebooked</h3>
 <p><b>Function:</b> ignorebooked <br  />
@@ -1289,7 +1337,7 @@ ignorebusy</h3>
 <div class="line">    example.run();</div>
 <div class="line">end.</div>
 </div><!-- fragment --><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md237"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md241"></a>
 Test Functions</h2>
 <h3 class="doxsection"><a class="anchor" id="isreal"></a>
 isreal</h3>
@@ -1373,7 +1421,7 @@ stringisempty</h3>
 </div><!-- fragment --><p> <br  />
 </p>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md238"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md242"></a>
 Converting Functions</h2>
 <p>This section documents a set of type conversion procedures available, and they all follow the same general pattern, as described below. Since Structured Text is type-sensitive, it is important to use the correct type. These procedures can be used to assist in converting values or variables to the required types.</p>
 <p><b>Function:</b> &lt;type_from&gt;to&lt;type_to&gt; <br  />
@@ -1517,7 +1565,7 @@ stringtostring</h3>
  <b>Return</b> <b>value:</b> The &lt;expression&gt; value converted to string. <br  />
 </p>
 <hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md239"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md243"></a>
 String Functions</h2>
 <h3 class="doxsection"><a class="anchor" id="len"></a>
 len</h3>
@@ -1729,7 +1777,7 @@ space</h3>
 <div class="line">    end;</div>
 <div class="line">End.</div>
 </div><!-- fragment --><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md240"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md244"></a>
 JSON functions</h2>
 <h3 class="doxsection"><a class="anchor" id="getjelement"></a>
 GetJElement</h3>
@@ -1862,7 +1910,7 @@ JsonWrite</h3>
 <div class="line">    jsonwrite((&#39;[{&quot;x&quot;:1}, {&quot;x&quot;:2}]&#39;));             </div>
 <div class="line">End.</div>
 </div><!-- fragment --><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md241"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md245"></a>
 Math functions</h2>
 <p><b>Function:</b> &lt;math_function&gt;<br  />
 <b>Syntax:</b> <span class="tt">  &lt;math_function&gt;(&lt;expression&gt;) : integer | real </span> <br  />
@@ -2123,7 +2171,7 @@ random</h3>
 <b>Return</b> <b>value:</b> Will return a pseudo random number in the range [0, &lt;expression&gt;). <br  />
  <br  />
 </p><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md242"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md246"></a>
 Array Functions</h2>
 <h3 class="doxsection"><a class="anchor" id="length"></a>
 length</h3>
@@ -2170,7 +2218,7 @@ endindex</h3>
 <b>Return</b> <b>value:</b> Last index. <br  />
 <b>Example:</b> see length.<br  />
  </p><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md243"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md247"></a>
 HMI</h2>
 <h3 class="doxsection"><a class="anchor" id="messagebox"></a>
 messagebox</h3>
@@ -2288,9 +2336,9 @@ optiondialog</h3>
 <div class="line">        optiondialog(1, false); // Close the dialog</div>
 <div class="line">End.</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md244"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md248"></a>
 System Functions</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md245"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md249"></a>
 Time</h2>
 <h3 class="doxsection"><a class="anchor" id="sleep"></a>
 sleep</h3>
@@ -2322,7 +2370,7 @@ time</h3>
 <div class="line">    sleep(100);</div>
 <div class="line">    writeln(time()-t); // Will write aprox. 100</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md246"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md250"></a>
 Memory</h2>
 <h3 class="doxsection"><a class="anchor" id="memoryfree"></a>
 memoryfree</h3>
@@ -2360,7 +2408,7 @@ memoryused</h3>
 <div class="line">Begin</div>
 <div class="line">    writeln(&#39;Used memory in MB = &#39;, memoryUsed());</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md247"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md251"></a>
 Preferences</h2>
 <h3 class="doxsection"><a class="anchor" id="preferencevalue"></a>
 preferencevalue</h3>
@@ -2373,7 +2421,7 @@ preferencevalue</h3>
 <div class="line">Begin</div>
 <div class="line">    writeln(&#39;RetryOnBusy=&#39;, preferencevalue(&#39;RetryOnBusy&#39;, false));</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md248"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md252"></a>
 Debug</h2>
 <h3 class="doxsection"><a class="anchor" id="threadmessage"></a>
 threadmessage</h3>
@@ -2400,7 +2448,7 @@ beep</h3>
 <div class="line">    beep();</div>
 <div class="line">End.</div>
 </div><!-- fragment --><hr  />
-<h2 class="doxsection"><a class="anchor" id="autotoc_md249"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md253"></a>
 File Functions</h2>
 <h3 class="doxsection"><a class="anchor" id="open"></a>
 open</h3>
@@ -2516,9 +2564,9 @@ freadln</h3>
 <div class="line">    readFromFile1();</div>
 <div class="line">    readFromFile2();</div>
 <div class="line">end.</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md250"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md254"></a>
 Server API Functions</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md251"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md255"></a>
 Pause</h2>
 <h3 class="doxsection"><a class="anchor" id="pauseall"></a>
 pauseAll</h3>
@@ -2547,7 +2595,7 @@ pausebyname</h3>
 <div class="line">    // Will pause all agent with a ID=1</div>
 <div class="line">    pauseByID(&#39;1&#39;);</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md252"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md256"></a>
 Console and log</h2>
 <h3 class="doxsection"><a class="anchor" id="clearconsole"></a>
 clearconsole</h3>
@@ -2568,7 +2616,7 @@ clearlog</h3>
 </p><div class="fragment"><div class="line">Begin</div>
 <div class="line">    clearlog();</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md253"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md257"></a>
 Runtime control</h2>
 <h3 class="doxsection"><a class="anchor" id="isruntime"></a>
 isruntime</h3>
@@ -2831,7 +2879,7 @@ executeoperation</h3>
 <div class="line">    size:=jsonarraysize(operationsArray);</div>
 <div class="line">    if size &gt;0 then executeoperation(getjarray(operationsArray, 0));    </div>
 <div class="line">end.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md254"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md258"></a>
 Object access</h2>
 <h3 class="doxsection"><a class="anchor" id="getobject"></a>
 getobject</h3>
@@ -2929,9 +2977,9 @@ getreference</h3>
 <div class="line">    // Write object name to screen (this.name)          </div>
 <div class="line">    writeln(anObject.name); </div>
 <div class="line">end.</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md255"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md259"></a>
 Examples</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md256"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md260"></a>
 Example 1 - Arrays</h2>
 <div class="fragment"><div class="line">{ An example program how to handle arrays }</div>
 <div class="line">Program Example_array;</div>
@@ -2963,7 +3011,7 @@ Example 1 - Arrays</h2>
 <div class="line">  writeln(MyArray);  </div>
 <div class="line">End.</div>
 </div><!-- fragment --><p>   </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md257"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md261"></a>
 Example 2 - Interfaces and objects</h2>
 <div class="fragment"><div class="line">{ An example program how to handle interfaces and agent objects }</div>
 <div class="line">Program Example_skill;</div>
@@ -2981,7 +3029,7 @@ Example 2 - Interfaces and objects</h2>
 <div class="line">  Interface1.RemoteSkill(); // Call remote skill</div>
 <div class="line">  </div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md258"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md262"></a>
 Example 3 - Structures</h2>
 <div class="fragment"><div class="line">{ An example program how to use structures }</div>
 <div class="line">Program Pose_Example;</div>
@@ -3012,7 +3060,7 @@ Example 3 - Structures</h2>
 <div class="line"> </div>
 <div class="line">    writeln(&#39;Pos diff=&#39;, Diff(Pos1, Pos2));</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md259"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md263"></a>
 Example 4 - MessageBox User Information</h2>
 <div class="fragment"><div class="line">{ An example program how to show HMI messages }</div>
 <div class="line">Program MessageBox_Example;</div>
@@ -3041,7 +3089,7 @@ Example 4 - MessageBox User Information</h2>
 <div class="line">      writeln(&#39;You closed the window&#39;);</div>
 <div class="line">    end;</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md260"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md264"></a>
 Example 5 - InputDialog</h2>
 <div class="fragment"><div class="line">{ An example program how to get user input strings from HMI }</div>
 <div class="line">Program InputDialog_Example;</div>
@@ -3065,7 +3113,7 @@ Example 5 - InputDialog</h2>
 <div class="line">       end;</div>
 <div class="line">    end;</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md261"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md265"></a>
 Example 6 - OptionDialog</h2>
 <div class="fragment"><div class="line">{ An example program how to create a HMI stop button for a calculation. </div>
 <div class="line">  The program will calculate PI by a known series. The series is handled by a for loop</div>
@@ -3100,7 +3148,7 @@ Example 6 - OptionDialog</h2>
 <div class="line">    End;</div>
 <div class="line">    writeln(&#39;PI is &#39;, PI*4.0, &#39; after &#39;, Counter , &#39; number of iterations.&#39;);</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md262"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md266"></a>
 Example 7 - JSON Get</h2>
 <div class="fragment"><div class="line">Program Example_JSON;</div>
 <div class="line"> </div>
@@ -3145,7 +3193,7 @@ Example 7 - JSON Get</h2>
 <div class="line">    </div>
 <div class="line">    writeln(&#39;f.a=&#39;, getjelement(f, &#39;a&#39;)); // Will print b</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md263"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md267"></a>
 Example 8 - JSON and Struct mapping</h2>
 <div class="fragment"><div class="line">Program Example_JSON_Struct;</div>
 <div class="line"> </div>
@@ -3181,7 +3229,7 @@ Example 8 - JSON and Struct mapping</h2>
 <div class="line">  JSONString:=structtoj(Data);    // Convert Struct back to JSON</div>
 <div class="line">  Writeln(JSONString); // Print the changed JSON</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md264"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md268"></a>
 Example 9 - JSON Set</h2>
 <div class="fragment"><div class="line">Program Example_JSON;</div>
 <div class="line"> </div>
@@ -3228,7 +3276,7 @@ Example 9 - JSON Set</h2>
 <div class="line">    { Write JSON object to screen }</div>
 <div class="line">    writeln(JSONString);</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md265"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md269"></a>
 Example 10 - Sort</h2>
 <div class="fragment"><div class="line">{ An example program }</div>
 <div class="line">Program Example;</div>
@@ -3306,7 +3354,7 @@ Example 10 - Sort</h2>
 <div class="line">    BubbleSort;</div>
 <div class="line">    Display(&#39;Sorted Data&#39;);</div>
 <div class="line">End.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md266"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md270"></a>
 Example 11 - Foreach</h2>
 <div class="fragment"><div class="line">{ An example program }</div>
 <div class="line">Program Example;</div>
@@ -3434,9 +3482,12 @@ ontology.inc</h2>
 <div class="line"> </div>
 <div class="line">struct Goal extends InterfaceBase;</div>
 <div class="line">begin</div>
-<div class="line">    var InterfaceName :     String;</div>
+<div class="line">    var Interface :         String;</div>
 <div class="line">    var Priority :          Integer;</div>
 <div class="line">    var ProcessPlanName :   String;</div>
+<div class="line">    var Assigned :          Boolean;</div>
+<div class="line">    var Fulfilled :         Boolean;</div>
+<div class="line">    var Failed :            Boolean;</div>
 <div class="line">end;</div>
 <div class="line"> </div>
 <div class="line">struct Value extends Entity;</div>

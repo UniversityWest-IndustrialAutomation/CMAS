@@ -108,7 +108,7 @@ $(function() {
   <div class="headertitle"><div class="title">Crane Simulation Example </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 Introduction</h1>
 <p>Start the crane simulation program, it should look like the picture below. Within the simulation, there's a crane capable of motions along the <em>x</em> <em>y</em> plane. Equipped with a vacuum gripper, the crane can affix products to itself and move them around. Within the simulation model, there exist two sources: <b>source 1</b> for <b>part A</b> and <b>source 2</b> for <b>part B</b>. Additionally, two processes are available for part processing. Upon completion, a part can be released into the sink for removal from the system.</p>
 <div class="image">
@@ -152,24 +152,24 @@ Table of MODBUS signals</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">button2  </td><td class="markdownTableBodyNone">Boolean  </td><td class="markdownTableBodyNone">Read  </td><td class="markdownTableBodyNone">24  </td><td class="markdownTableBodyNone">Button 2 state  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
 Modelling with planner</h1>
 <p>In this example, we'll develop a CMAS model that utilises the integrated planner. This planner can be used to automate transportation operations, i.e, handling the movement of parts or resources. By employing this approach, we can avoid specific transportation goals and concentrate solely on manufacturing planning for parts. Additionally, this technique can be applied to resources, such as robot tools, e.g, the planner can then automatically swap tools on the robot as necessary. The planner requires; <b>location interfaces</b>, <b>transportation interfaces</b> and skill <b>requirements</b>. A location is a specialised interface that can serve as a start or end point. While a transportation is a interface that can be used to transport between two locations.</p>
 <p><br  />
 Begin by creating a new empty model in CMAS.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
 Create Parts</h2>
 <p>In this step we will create the two parts <b>ProductA</b> and <b>ProductB</b>. To better organise the project start by adding a new folder to the modelling tree, click the folder,<img src="folder-16-yellow.png" alt="" class="inline" title="folder"/>, and rename it to <b>Products</b>. Select the folder and enable the property <em>MakeInstances</em> by setting it to true.</p>
 <dl class="section note"><dt>Note</dt><dd>If <em>MakeInstances</em> is <b>false</b> the entity inside that folder will not be instantiated during run.</dd></dl>
 <p>Inside that folder create two <em>Part</em> agents and name them <b>ProductA</b> and <b>ProductB</b>. For each product set <em>AutoDeploy</em> to <b>false</b> to make sure that products are not deployed automatically during the start. We will later create our own logic for determining when a part can be deployed.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
 Interface</h3>
 <p>Open the <em>Interfaces</em> folder and create a new Interface for each product and name it <b>InterfaceSource</b>. This interface is to make sure that we can place a part in the <b>Source</b> resource later on. In the same way also create an <em>Interface</em> named <b>Crane</b> to enable the crane to handle a part.</p>
 <dl class="section note"><dt>Note</dt><dd>It is not necessary to create interfaces for the two processes as they will be handled by the goals.</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
 Create template variable</h2>
 <p>Create a new folder in the modelling root and name it <b>Templates</b> make sure that <em>MakeInstances</em> property is set to <b>false</b>. Inside the <b>Templates</b> folder create a new <em>VariableObject</em> and name it <b>Location</b>. This will be used as a base for any location in the system. Open the <b>Location</b> variable and inside <em>Items</em> create two new <em>VariableInteger</em> and name them <b>x</b> and <b>y</b>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
 Create Sources</h2>
 <p>Now create a new folder named <b>Resources</b> and set the property <em>MakeInstances</em> to true. Inside that folder create a new <em>Resource</em> agent and name it <b>Source1</b>. We want to make use of the proximity sensor to automatically deploy a new product agent when a product enters the source. The first step is to make sure that <b>Source1</b> can host a product by creating a new <em>InterfaceSpecialisation</em> named <b>InterfaceSource</b>. To be able to use the interface as a location change the property <em>SpecialisationName</em> to <em>Location</em>. Now we need a location variable, drag the template variable <b>Location</b> from the <b>Template</b> folder to the new interface folder called <em>Specialisation</em> and select <em>Copy</em>.</p>
 <dl class="section note"><dt>Note</dt><dd>It is also possible to manually create the <em>VariableObject</em> inside <em>Specialisation</em> but it can be more convenient to work with templates. If you select <em>Reference</em> instead of <em>Copy</em> a reference is made, if you then change the template all referenced objects will be updated accordingly. A template based variable can only have one value during modelling, e.g., an integer value can be 1, even if you create many references they will point to the same variable. However, during runtime each variable will become an unique instance and they can then have different values.</dd></dl>
@@ -177,7 +177,7 @@ Create Sources</h2>
 <dl class="section note"><dt>Note</dt><dd>It is also possible to create location interface directly by using <em>interfacelocation</em>. A <em>interfacelocation</em> will automatically get attach/detach skills and an empty <em>Specialisation</em> object.</dd></dl>
 <p>The second step is to detect when a new part arrives, for that we can utilise the proximity sensor inside the source. To read the value of the sensor we need to add <b>sensor1</b> as a variable. Inside the <em>Variables</em> folder on <b>Source1</b> create a new <em>VariableBoolean</em> and name it <b>sensor1</b>. Select the new variable <b>sensor1</b> and set the property <em>source</em> to <b>modbus.tcp:</b> and change the <em>address</em> to <b>17</b>. The <b>sensor1</b> variable is now connected via MODBUS to source1 inside the simulation. Set the <em>ReadOnly</em> property to <b>true</b> since the sensor is an input signal and it is not possible to write to it. Now we need to write the logic for the sensor. Open <em>Actions</em> editor for <b>Source1</b> and write the following program that will automatically deploy a part when the proximity sensor change state from <b>false</b> to <b>true</b>.</p>
 <hr  />
- <h3 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
+ <h3 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
 Source1 Action</h3>
 <div class="fragment"><div class="line">program Source1;</div>
 <div class="line"> </div>
@@ -210,15 +210,15 @@ Source1 Action</h3>
 <div class="line"> </div>
 <div class="line">    Sleep(50);</div>
 <div class="line">end.</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
 Source 1 test run</h3>
 <p>It should now be possible to test the model by pressing run,<img src="play-16-green.png" alt="" class="inline" title="run"/>, in CMAS.</p>
 <p>Place a new a new Product inside the source by pressing the [generate] button inside Source1 in the simulation. This will create a new part and activates the proximity sensor. Inside CMAS a new part agent <em>ProductA</em> should be deployed according to the logic in <em>Source1</em>. The product will be finished immediately and transfered to the <em>Finished</em> folder since it has no goals yet. You can see the part by expanding the run time tree and the <em>Finished</em> folder. <br  />
  </p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
 Create Crane</h2>
 <p>Inside the <b>Resources</b> folder create a new <em>Resource</em> agent named <b>Crane</b>. Add five <em>VariableInteger</em> in the <em>Variables</em> folder and map them to <b>setX</b>, <b>setY</b>, <b>atX</b>, <b>atY</b> and <b>vacuum</b> according to the <a class="el" href="#table_modbus">modbus table</a>. By setting <b>setX</b> and <b>setY</b> we can make the crane move and by reading <b>atX</b> and <b>atY</b> we can see the current position. The <b>vacuum</b> variable will turn on the vacuum cup to be able to pick up products. To control the crane we need to create two new <em>VariableInteger</em> named <b>targetX</b> and <b>targetY</b> They will be used internally within the agent, hence, there is no need to map them to MODBUS. Now we need to write the logic for the <b>Crane</b> controller. Open the <em>Actions</em> editor for <b>Crane</b> and write the following program.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
 Crane Action</h3>
 <div class="fragment"><div class="line">program Crane;</div>
 <div class="line"> </div>
@@ -251,7 +251,7 @@ Crane Action</h3>
 <div class="line"> </div>
 <div class="line">    sleep(50);</div>
 <div class="line">end.</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
 Crane test run</h3>
 <p>It should now be possible to test the model by pressing run in CMAS. The runtime three should look like this.</p>
 <div class="image">
@@ -261,11 +261,11 @@ The runtime tree.</div></div>
 <p>In the runtime tree expand the <em>Crane</em> and the <em>Variables</em> folder and select the <em>targetX</em> variable. In the <em>Properties</em> window you should see the value for current position of the <em>Crane</em> (crane default position at start is 500). Change the value to 300 and press the <em>[TAB]</em> key. The crane should now start to move to 300 in the x direction.</p>
 <dl class="section note"><dt>Note</dt><dd>The values within the runtime viewer are not updated continuously. This is to prevent overloading the user interface with new values and to avoid slowing down agents. However, the values are updated each time you select a new entity.</dd></dl>
 <p>Press stop to stop the runtime environment.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
 Crane transport Interface</h3>
 <p>In the next step we need to create an interface that can be used by other agents to command the crane to do transportation. The planner can also utilise the crane if we create a specialised transportation interface. To achieve this create an <em>InterfaceTransport</em> inside <em>Interfaces</em> and rename the new interface to <b>InterfaceCrane</b>. The new interface will include three <em>Specialisation</em> variables, <b>FromLocation</b>, <b>ToLocation</b> and <b>Step</b>. We must now make sure that the from and to variables are compatible with our location variables. Go to the <b>Templates</b> folder and expand <em>Items</em> inside the variable <b>Location</b>. Then drag <b>x</b> and <b>y</b> to the <b>FromLocation</b> variable in the new interface and drop them on <em>Items</em>. Now the <b>FromLocation</b> have a <b>x</b> and a <b>y</b> variable. Do the same for the <b>ToLocation</b>. <br  />
  The <b>Step</b> variable is an integer that is used to detect if the transportation is approaching a pick (<em>Step</em>=1) or a leave position (<em>Step</em>=2).</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
 Modify the transport skill</h3>
 <p>Now select the <b>Transport</b> skill inside <em>Skills</em> and rename it to <b>transportPart</b>. Double click it to open the skill editor.</p>
 <p>The code now includes a function called <span class="tt">onNegotiate</span>. This function is invoked when the planner needs to verify whether the skills can manage transportation from the <b>FromLocation</b> to the <b>ToLocation</b>. It must return an <b>integer</b> value representing the cost to do the transportation, and <b>-1</b> if unable. By examining the coordinates on <b>remoteinterface.Specialisation.FromLocation</b> and <b>remoteinterface.Specialisation.ToLocation</b>, logic can be written to consider crane reachability. However, for this example, we can leave it blank as long as we return a cost of 0 (we can also use this.cost to get the cost of the skill). To observe the negotiation process, a <span class="tt">writeln</span> statement can be added inside the <span class="tt">onNegotiate</span> function.</p>
@@ -434,14 +434,14 @@ The next step is to create the transportation skill. In this example, a <b>SAFE_
 <div class="line">    bussy:=false;</div>
 <div class="line"> </div>
 <div class="line">end.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
 Create Processes</h2>
 <p>Inside the <em>Resources</em> folder create a new <em>Resource</em> agent named <b>Process1</b>. Now, add three agent variables as boolean,</p><ol type="1">
 <li>the proximity sensor for process 1, name it <b>proximitySensor</b> and connect it to address 21</li>
 <li>the start signal for process 1, name it <b>startProcess</b> and connect it to address 4</li>
 <li>the running indicator for process 1, name it <b>processRunning</b> and connect it to address 19</li>
 </ol>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
 Interfaces</h3>
 <p>Process 1 need to be compatible with the two products and to do that we need to add an interface. Select <em>InterfacePart</em> for <em>Source1</em> and right click in the modelling tree and select <em>copy</em>. Now select <em>Interfaces</em> inside <em>Process1</em> and right click in the tree and select <em>paste</em> and rename it to <b>InterfaceProcess</b>.</p>
 <p>The next step is to create a skill on <em>Process1</em> that will start the process. Select <em>Skills</em> and create a new <em>Skill Structured Text</em> and name it <b>runProcess1</b>. Edit the <em>skill</em> and enter the following program.</p>
@@ -490,11 +490,11 @@ Interfaces</h3>
 </div><!-- fragment --><p><br  />
  To be able to trigger the built in AI planner to start we need to add a requirement to the <em>skill</em>. Select the folder <em>Requirements</em> in the skill <b>runProcess1</b> and add a new. Name the new requirement <b>MustBeAttached</b> and change the <em>WorkFlowType</em> to <em>ATTACHED</em>. This indicates that any one that want to run the skill <b>runProcess1</b> must first be attached to the interface to do so.</p>
 <p>Now create <b>Process2</b> in the same way and map it to the simulation.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
 Create Sink</h2>
 <p>Inside the <b>Resources</b> folder create a new <em>Resource</em> agent named <b>Sink</b>. For the <b>Sink</b> create a new <em>InterfaceSpecialisation</em> named <b>InterfaceSink</b>. In the same way we did it for the source or processes change the property <em>SpecialisationName</em> to <em>Location</em> and drag the template variable <b>Location</b> from the <b>Template</b> folder to the new interface folder called <em>Specialisation</em> and select <em>Copy</em>. Also make sure that you have a pick and place skills in the same way as before.</p>
 <p>Now, create a new <em>Skill</em> on the interface and name it <b>packing</b>. Since the sink won't perform any actions, we can leave the skill unchanged. However, do not forget to add an <em>ATTACHED</em> requirement on the <b>packing</b> skill.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
 Set location values</h2>
 <p>The model is almost done but we need to set coordinates for all our locations. The locations are used by the planner to command the crane to do transportations. Start by opening the <b>Location</b> <em>Specialisation</em> variable on the <b>Source1</b> interface <b>InterfaceSource</b> and change the <b>x</b> value to 55 and the <b>y</b> value to 82.</p>
 <table class="markdownTable">
@@ -517,7 +517,7 @@ Set location values</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Sink  </td><td class="markdownTableBodyNone">Location.y  </td><td class="markdownTableBodyNone">82  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
 Goals</h1>
 <p>Double-click on <b>ProductA</b> to open the <b>Goal Chart</b> view. Now create three goals, right-click in the top-left box and select <b>Add New Goal</b>. <br  />
  For each goal, set the following values: <br  />
@@ -534,7 +534,7 @@ Goals</h1>
 </table>
 <p>Now create a similar goal chart for ProductB.</p>
 <dl class="section note"><dt>Note</dt><dd>We have now created process plans for <b>ProductA</b> and <b>ProductB</b> that focus solely on the objectives related to the products themselves. This approach allows us to disregard skills, such as transportation, that are not relevant from the product's perspective.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
 Running the example</h1>
 <p>When you press <b>Run</b> to start the model, CMAS will connect to the simulation based on the variables you have defined. If you place a <b>ProductA</b> in <b>Source1</b> by clicking the <b>[Generate]</b> button in the simulation, the <b>Source1</b> agent in CMAS will detect that and deploy a new <b>ProductA</b> agent. This agent will then begin executing its goals sequentially. <br  />
 </p>

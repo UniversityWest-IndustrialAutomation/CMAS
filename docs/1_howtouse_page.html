@@ -108,41 +108,83 @@ $(function() {
   <div class="headertitle"><div class="title">How to use CMAS </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>This section aims to familiarise users with CMAS and demonstrate its practical application through some examples. CMAS serves as a powerful tool for modelling flexible Plug&amp;Produce capable automation solutions. However, the flexibility is dependent on the modelling technique used. The following segment will delve into the fundamentals of CMAS, accompanied by illustrative examples to enhance comprehension and practical understanding.</p>
+<div class="textblock"><p>CMAS is a framework for modelling, configuring and operating flexible Plug &amp; Produce automation systems. Its architecture is based on a configurable multi-agent system in which resources publish their capabilities through standardized interfaces, while production requirements are expressed as goals.</p>
+<p>Using CMAS involves three main activities:</p>
+<div class="plantumlgraph">
+<img src="inline_umlgraph_1.png" />
+</div>
+<p>The flexibility of the resulting system depends largely on how the resources, interfaces and skills are modelled, as well as how production requirements are defined. The following sections introduce each activity and provide practical examples to illustrate how CMAS can be used.</p>
 <ul>
+<li><a class="el" href="#modelling">Modelling</a></li>
 <li><a class="el" href="#configuration">Configuration</a></li>
+<li><a class="el" href="#runtime">Runtime</a></li>
 <li><a class="el" href="example1_page.html">Example 1 - Name tag</a></li>
 <li><a class="el" href="examplesimulation_page.html">Example 2 - Crane 2D</a></li>
 <li><a class="el" href="examplesimulation3dcrane_page.html">Example 3 - Crane 3D</a></li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="configuration"></a>
-Configuration</h1>
-<p>There are two major tasks for CMAS to handle:</p><ol type="1">
-<li>Configuration</li>
-<li>Online control</li>
-</ol>
-<p>Configuration is the task to describe for CMAS what you want to achieve and is a planning activity. The configuration can mainly be divided into some basic activities:</p>
+<h2 class="doxsection"><a class="anchor" id="modelling"></a>
+Modelling</h2>
+<p>Modelling is the task to describe for CMAS which resource types exist and what skills they possess. When CMAS is started, it opens in modelling/configuration mode, with the modelling tree visible.</p>
+<p>The modelling activity mainly consists of the following tasks:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Activity  </th><th class="markdownTableHeadLeft">Action  </th><th class="markdownTableHeadLeft">Where  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">Add resources  </td><td class="markdownTableBodyLeft">When new resources have been acquired  </td><td class="markdownTableBodyLeft">Modelling tree  </td></tr>
+<td class="markdownTableBodyLeft">Define resource types  </td><td class="markdownTableBodyLeft">Make general resource types such as robots or tools  </td><td class="markdownTableBodyLeft">Modelling tree  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">Add parts  </td><td class="markdownTableBodyLeft">Introduction of a new type of product  </td><td class="markdownTableBodyLeft">Modelling tree  </td></tr>
+<td class="markdownTableBodyLeft">Add interfaces  </td><td class="markdownTableBodyLeft">Define standardized interfaces through which resources expose their capabilities and variables  </td><td class="markdownTableBodyLeft">Modelling tree  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="#SpecifyGoals">Specify goals</a>  </td><td class="markdownTableBodyLeft">Whenever you want to add or modify a part  </td><td class="markdownTableBodyLeft">On parts  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft"><a class="el" href="#SpecifyProcessPlans">Specify process plans</a>  </td><td class="markdownTableBodyLeft">Whenever you want to specify or modify how a specific goal is achieved  </td><td class="markdownTableBodyLeft">Process plans  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="#SpecifySkills">Specify skills</a>  </td><td class="markdownTableBodyLeft">When a skill is added or modified  </td><td class="markdownTableBodyLeft">On resources  </td></tr>
+<td class="markdownTableBodyLeft"><a class="el" href="#SpecifySkills">Specify skills</a>  </td><td class="markdownTableBodyLeft">Describe the operations that a resource can perform  </td><td class="markdownTableBodyLeft">Modelling tree  </td></tr>
 </table>
-<p>A good configuration approach is crucial when it comes to a configurable multi-agent system. The configuration is based on an <a class="el" href="ontology_page.html">ontology model</a>. To understand how to make a configuration we will start with a small example.</p>
-<h2 class="doxsection"><a class="anchor" id="SpecifyGoals"></a>
-Goals</h2>
+<p>A good modelling approach is crucial when it comes to a configurable multi-agent system. The modelling defines how flexible the system will be in the end. The modelling is based on an <a class="el" href="ontology_page.html">ontology model</a>. The model is typically relatively static during system operation, although it can be extended when new resource types or capabilities are introduced.</p>
+<h2 class="doxsection"><a class="anchor" id="configuration"></a>
+Configuration</h2>
+<p>Configuration describes what the automation system should achieve and how production requirements can be fulfilled. It is primarily a planning activity in which products, goals and process plans are defined.</p>
+<p>Although configuration is performed in the modelling tree, it operates at a higher abstraction level than resource modelling. Rather than describing how individual resources are programmed or controlled, configuration focuses on how the available resources and their skills can be combined to achieve production goals.</p>
+<p>The configuration activity mainly consists of the following tasks:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Activity  </th><th class="markdownTableHeadLeft">Action  </th><th class="markdownTableHeadLeft">Where  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">Add parts  </td><td class="markdownTableBodyLeft">Define the products or parts that should be handled by the system  </td><td class="markdownTableBodyLeft">Modelling tree  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><a class="el" href="#SpecifyGoals">Specify goals</a>  </td><td class="markdownTableBodyLeft">Define the desired states or conditions that a part must achieve  </td><td class="markdownTableBodyLeft">Part agents  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><a class="el" href="#SpecifyProcessPlans">Specify process plans</a>  </td><td class="markdownTableBodyLeft">Define the skills and operations that can be used to achieve a specific goal  </td><td class="markdownTableBodyLeft">Process plans  </td></tr>
+</table>
+<p>To understand how to make a configuration we will start with a small example.</p>
+<h2 class="doxsection"><a class="anchor" id="runtime"></a>
+Runtime control</h2>
+<p>Runtime is where CMAS operates and controls the automation system. To enter runtime mode, simply press Run in CMAS. The runtime tree will then open, displaying the agents that are currently active in the system.</p>
+<p>The runtime tree provides an overview of the agents and their current states. The main agent states are visualized as four folders:</p>
+<ul>
+<li>Depot: Contains instantiated agents waiting for deployment and process plans.</li>
+<li>Running: Contains agents that are currently running.</li>
+<li>Finished: Contains part agents that have successfully completed their goals.</li>
+<li>Failed: Contains part or resource agents that have failed and cannot recover automatically.</li>
+</ul>
+<p>For more details see <a class="el" href="agentaction_page.html">agent states</a> section.</p>
+<p>The following operations allow users to manage agents during runtime:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Activity  </th><th class="markdownTableHeadLeft">Action  </th><th class="markdownTableHeadLeft">Where  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">Deploy  </td><td class="markdownTableBodyLeft">Will move an agent from the Depot to the runtime tree and activates the control logic  </td><td class="markdownTableBodyLeft">Runtime tree  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">Undeploy  </td><td class="markdownTableBodyLeft">Will move an agent out of the runtime tree and deactivates the control logic. A resource is moved back to the depot and a part is move to finished.  </td><td class="markdownTableBodyLeft">Runtime tree  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">Remodel  </td><td class="markdownTableBodyLeft">Move an agent from the depot to the modelling tree.  </td><td class="markdownTableBodyLeft">Runtime tree  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">Reactivate  </td><td class="markdownTableBodyLeft">Move an agent from modelling tree to the depot.  </td><td class="markdownTableBodyLeft">Modelling tree  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+Example</h1>
 <p>Let’s say we want to transform a metal plate into a name tag, see figure below. </p><div class="image">
 <img src="PartNameTag.png" alt="" width="400"/>
 </div>
 <p> The first step is to create a virtual representation of the raw metal plate within the system. This virtual representation is managed by an entity called a <b>part agent</b>. The part agent represents the raw metal plate and oversees its transformation into a name tag. In this example, the transformation involves smoothing the corners, drilling four holes, and printing a name on the plate.</p>
+<h2 class="doxsection"><a class="anchor" id="SpecifyGoals"></a>
+Goals</h2>
 <p>These transformations are expressed as <b>goals</b>. Every part agent is assigned goals, which allow it to dynamically plan and schedule a sequence of actions needed to achieve its overall objective, in this case, becoming a finalized name tag. A goal defines a desirable state for the part agent. In this example, the overall aim for the part agent, "becoming a name tag", can be broken down into the following goals:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
