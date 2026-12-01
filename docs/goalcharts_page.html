@@ -125,7 +125,7 @@ $(function() {
 </pre><p>Once the operation have been successfully completed, the Goal is fulfilled. For more information about the used structure see more <a class="el" href="processplans_main_page.html#processplans_structure">process plan structure</a>.</p>
 <p>The Goal Chart represents an ordered sequence of Goals. Goals are executed from top to bottom according to their vertical order in the chart. When the final Goal in the sequence has completed successfully, the part agent declares the part ready.</p>
 <p>This ordered sequence of Goals, together with its blocks for branching and execution, constitutes the Goal Chart.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
 The Goal Chart Editor</h1>
 <p>To open the Goal Chart Editor, create a part agent in the modelling tree and double-click the agent. Alternatively, select the agent and, in the Property View, press the Edit button for Process Plan.</p>
 <p>The editor is divided into the following areas:</p>
@@ -147,7 +147,7 @@ The Goal Chart Editor</h1>
 <img src="empty_editor.png" alt="" height="600"/>
 <div class="caption">
 The Goal Chart Editor showing the execution order (sequence): Start → Goal_1 → Goal_2 → End.</div></div>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+ <h1 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 Goal chart blocks</h1>
 <p>The primary building blocks of a goal chart are the Goals. A Goal can be added by dragging it from the Goal List into the Goal Chart Canvas and dropping it onto an existing block or connection. Other building blocks can be added in the same way by dragging them from the Building Blocks list into the chart. The vertical order of blocks and Goals defines the execution sequence: the topmost block is executed first, followed by subsequent blocks in descending order until the sequence is complete. To remove a goal or a block from the chart right click on it and select remove.</p>
 <p>The following building blocks are available:</p>
@@ -188,7 +188,7 @@ Precondition</h2>
 <div class="line">    // Wait until the goals hole1 and hole2 have been fulfilled</div>
 <div class="line">    Precondition:=hole1.fulfilled and hole2.fulfilled;</div>
 <div class="line">end.</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
 Breakpoints</h2>
 <p>It is possible to add a breakpoint to most blocks in a Goal Chart.</p>
 <ul>
@@ -203,7 +203,7 @@ Breakpoints</h2>
 <img src="breakpoint.png" alt=""/>
 <div class="caption">
 A block with a breakpoint enabled, visualized as a red-filled circle in the top-left corner. Execution will pause at this block until the user resumes it using the Step or Continue button, allowing inspection or debugging of the Goal Chart behavior. The Alternative block will not be stopped since it is in another branch.</div></div>
-<h2 class="doxsection"><a class="anchor" id="parallel_block"></a>
+ <h2 class="doxsection"><a class="anchor" id="parallel_block"></a>
 Parallel</h2>
 <p>A Parallel block executes all its branches concurrently and independently of each other. Each branch may have its own precondition. A branch starts execution only when its precondition evaluates to true. Once execution has started, the precondition is no longer evaluated; i.e., if it later becomes false, the branch continues executing. The Parallel block is considered complete when all parallel branches have finished successfully.</p>
 <dl class="section note"><dt>Note</dt><dd>All branches are scheduled according to the priority property of the first Goal in each branch. The branch with the highest priority is started first, and there is a short delay before the next branch begins execution. In most cases, this ordering has no observable effect. However, in certain scenarios, the execution order may be relevant.</dd></dl>
@@ -216,7 +216,7 @@ Parallel</h2>
 <img src="parallel.png" alt=""/>
 <div class="caption">
 A Parallel block with two branches. Branch 1 contains Goal 1 and Goal 2, while Branch 2 contains Goal 3 and Goal 4. Branches are started according to the priority of their first Goal but then execute concurrently. Each branch begins execution when the precondition of its first Goal is true.</div></div>
-<h2 class="doxsection"><a class="anchor" id="parallelordered_block"></a>
+ <h2 class="doxsection"><a class="anchor" id="parallelordered_block"></a>
 Parallel Ordered</h2>
 <p>A Parallel Ordered block executes one branch at a time, based on branch preconditions.</p>
 <ul>
@@ -228,7 +228,7 @@ Parallel Ordered</h2>
 <img src="parallelordered.png" alt=""/>
 <div class="caption">
 A Parallel Ordered block with two branches. Branch 1 contains Goal 1, while Branch 2 contains Goal 2. Branches are executed one at a time based on the preconditions of their first Goals. The first available branch whose precondition evaluates to true starts execution, and the next branch is executed only after the current branch has completed.</div></div>
-<h2 class="doxsection"><a class="anchor" id="unordered_block"></a>
+ <h2 class="doxsection"><a class="anchor" id="unordered_block"></a>
 Unordered</h2>
 <p>A Unordered block contains a set of Goals that are all placed at the same hierarchical level and have no defined execution priority.</p>
 <ul>

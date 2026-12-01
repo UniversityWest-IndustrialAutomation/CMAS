@@ -122,8 +122,8 @@ $(function() {
 <li><a class="el" href="examplesimulation_page.html">Example 2 - Crane 2D</a></li>
 <li><a class="el" href="examplesimulation3dcrane_page.html">Example 3 - Crane 3D</a></li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="modelling"></a>
-Modelling</h2>
+<h1 class="doxsection"><a class="anchor" id="modelling"></a>
+Modelling</h1>
 <p>Modelling is the task to describe for CMAS which resource types exist and what skills they possess. When CMAS is started, it opens in modelling/configuration mode, with the modelling tree visible.</p>
 <p>The modelling activity mainly consists of the following tasks:</p>
 <table class="markdownTable">
@@ -137,8 +137,8 @@ Modelling</h2>
 <td class="markdownTableBodyLeft"><a class="el" href="#SpecifySkills">Specify skills</a>  </td><td class="markdownTableBodyLeft">Describe the operations that a resource can perform  </td><td class="markdownTableBodyLeft">Modelling tree  </td></tr>
 </table>
 <p>A good modelling approach is crucial when it comes to a configurable multi-agent system. The modelling defines how flexible the system will be in the end. The modelling is based on an <a class="el" href="ontology_page.html">ontology model</a>. The model is typically relatively static during system operation, although it can be extended when new resource types or capabilities are introduced.</p>
-<h2 class="doxsection"><a class="anchor" id="configuration"></a>
-Configuration</h2>
+<h1 class="doxsection"><a class="anchor" id="configuration"></a>
+Configuration</h1>
 <p>Configuration describes what the automation system should achieve and how production requirements can be fulfilled. It is primarily a planning activity in which products, goals and process plans are defined.</p>
 <p>Although configuration is performed in the modelling tree, it operates at a higher abstraction level than resource modelling. Rather than describing how individual resources are programmed or controlled, configuration focuses on how the available resources and their skills can be combined to achieve production goals.</p>
 <p>The configuration activity mainly consists of the following tasks:</p>
@@ -153,8 +153,8 @@ Configuration</h2>
 <td class="markdownTableBodyLeft"><a class="el" href="#SpecifyProcessPlans">Specify process plans</a>  </td><td class="markdownTableBodyLeft">Define the skills and operations that can be used to achieve a specific goal  </td><td class="markdownTableBodyLeft">Process plans  </td></tr>
 </table>
 <p>To understand how to make a configuration we will start with a small example.</p>
-<h2 class="doxsection"><a class="anchor" id="runtime"></a>
-Runtime control</h2>
+<h1 class="doxsection"><a class="anchor" id="runtime"></a>
+Runtime control</h1>
 <p>Runtime is where CMAS operates and controls the automation system. To enter runtime mode, simply press Run in CMAS. The runtime tree will then open, displaying the agents that are currently active in the system.</p>
 <p>The runtime tree provides an overview of the agents and their current states. The main agent states are visualized as four folders:</p>
 <ul>
@@ -177,12 +177,12 @@ Runtime control</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyLeft">Reactivate  </td><td class="markdownTableBodyLeft">Move an agent from modelling tree to the depot.  </td><td class="markdownTableBodyLeft">Modelling tree  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
-Example</h1>
+<h1 class="doxsection"><a class="anchor" id="illustrative_scenario"></a>
+Illustrative scenario</h1>
 <p>Let’s say we want to transform a metal plate into a name tag, see figure below. </p><div class="image">
 <img src="PartNameTag.png" alt="" width="400"/>
 </div>
-<p> The first step is to create a virtual representation of the raw metal plate within the system. This virtual representation is managed by an entity called a <b>part agent</b>. The part agent represents the raw metal plate and oversees its transformation into a name tag. In this example, the transformation involves smoothing the corners, drilling four holes, and printing a name on the plate.</p>
+<p>  The first step is to create a virtual representation of the raw metal plate within the system. This virtual representation is managed by an entity called a <b>part agent</b>. The part agent represents the raw metal plate and oversees its transformation into a name tag. In this example, the transformation involves smoothing the corners, drilling four holes, and printing a name on the plate.</p>
 <h2 class="doxsection"><a class="anchor" id="SpecifyGoals"></a>
 Goals</h2>
 <p>These transformations are expressed as <b>goals</b>. Every part agent is assigned goals, which allow it to dynamically plan and schedule a sequence of actions needed to achieve its overall objective, in this case, becoming a finalized name tag. A goal defines a desirable state for the part agent. In this example, the overall aim for the part agent, "becoming a name tag", can be broken down into the following goals:</p>

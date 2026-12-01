@@ -108,17 +108,32 @@ $(function() {
   <div class="headertitle"><div class="title">Example 1 - Name tag </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>To perform a real configuration for the scenario described in the <a class="el" href="1_howtouse_page.html#configuration">introduction how to use CMAS</a>, let’s create a simplified example focusing on the goals for drilling holes in the name tag. The manufacturing process involves a drill station and its associated drill bits. We will begin by designing a basic model of the agents needed. The resources are divided into two distinct resource agents: <em>DrillBit</em> and <em>DrillStation</em>. Additionally, a Part Agent is required to represent the name tag being manufactured.</p>
+<div class="textblock"><p>To illustrate how to model and configure a real manufacturing scenario in CMAS, as introduced in <a class="el" href="1_howtouse_page.html#illustrative_scenario">How to Use CMAS</a>, we will develop a simplified example focusing on the goals parts and resources required to drill holes in a name tag.</p>
 <div class="image">
-<img src="Example1_Config0.png" alt="" width="400"/>
+<img src="PartNameTag.png" alt="" width="400"/>
+</div>
+ <p>The manufacturing process uses a semi-automated drilling station equipped with interchangeable drill bits. The drilling station can perform drilling operations at specified coordinates and is equipped with a tool holder that accommodates multiple types of drill bits. It can automatically select and change drill bits depending on the requirements of the operation.</p>
+<div class="image">
+<img src="drill_station.png" alt="" width="175"/>
 <div class="caption">
-The agents to be configured.</div></div>
+Semi-automated drilling station with automatic tool changing</div></div>
+ <p>Each drill bit is stored in the tool stand, allowing the drilling station to automatically retrieve and change to the required drill bit.</p>
+<div class="image">
+<img src="drill_bit.png" alt="" width="75"/>
+<div class="caption">
+Interchangeable drill bits stored in the tool stand</div></div>
+ <h2 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+Basic model</h2>
+<p>We will begin by designing a basic model of the agents needed. The resources are divided into two distinct resource agents: <em>DrillBit</em>, <em>Countersink</em> and <em>DrillStation</em>. Additionally, a Part Agent is required to represent the name tag being manufactured.</p>
+<div class="dotgraph">
+<img src="dot_inline_dotgraph_2.png" alt="dot_inline_dotgraph_2.png" border="0" usemap="#dot_inline_dotgraph_2.map"/>
+</div>
 <p>Now start the CMAS tool, it should look something like this.</p>
 <div class="image">
 <img src="Example1_CMAS_Overview.png" alt="" height="600"/>
 <div class="caption">
 The configuration tool.</div></div>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+ <h1 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
 Resource Agent 1 - Drill Bit</h1>
 <p>The first step is to add a <b>resource agent</b>. In CMAS, you can use the <b>Modeling Tree</b> viewer located on the left side. This is the primary interface for modeling and displays all entities within the model.</p>
 <p>At the top of the CMAS window, you will find the main toolbar, organized into different categories across various tabs. Begin by switching to the <b>Modeling</b> tab. Each tab is further divided into groups. Within the Modeling tab, locate the <b>Agents</b> group. Click the<img src="agent-16-red.png" alt="" class="inline"/> [resource] button to create a resource agent, which will then appear in the <b>Modelling Tree</b> viewer.</p>
@@ -129,7 +144,7 @@ Resource Agent 1 - Drill Bit</h1>
 <img src="Example1_Config2.png" alt="" height="600"/>
 <div class="caption">
 The Properties viewer.</div></div>
-<p>The next step is to assign interfaces to our drill bit agent. An <b>interface</b> is a defined way for agents to communicate or interact with each other. An <b>interface</b> also represents physical and logical compatibility. Our drill bit needs to interact with two other agents, the <em>name tag</em> and the <em>drill station</em>. Hence, we need two interfaces, the first to be able to drill a hole in a part and the second to be able to utilise a drill station for rotation of the bit (our self).</p>
+ <p>The next step is to assign interfaces to our drill bit agent. An <b>interface</b> is a defined way for agents to communicate or interact with each other. An <b>interface</b> also represents physical and logical compatibility. Our drill bit needs to interact with two other agents, the <em>name tag</em> and the <em>drill station</em>. Hence, we need two interfaces, the first to be able to drill a hole in a part and the second to be able to utilise a drill station for rotation of the bit (our self).</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">#  </th><th class="markdownTableHeadNone">Interface name  </th><th class="markdownTableHeadNone">Description  </th></tr>
@@ -145,25 +160,25 @@ The Properties viewer.</div></div>
 <div class="image">
 <img src="Example1_Config3.png" alt="" height="600"/>
 </div>
-<p>We also need to create a <b>Skill</b> on the <em>Hole</em> <b>interface</b>. A skill represents an action that other agents can use to change the state of the world, in this case to make a hole by the use of our drill bit <b>resource agent</b>. Now select the <b>Interface</b> <em>Hole</em> and select the relation <b>Skills</b>. Click the<img src="plan-16-black.png" alt="" class="inline"/> [processplanstructuredtext] button on the tool bar. Go to the properties view and name the new skill <em>MakeAHole</em>. We can leave the other skill details for now and come back to them later.</p>
+ <p>We also need to create a <b>Skill</b> on the <em>Hole</em> <b>interface</b>. A skill represents an action that other agents can use to change the state of the world, in this case to make a hole by the use of our drill bit <b>resource agent</b>. Now select the <b>Interface</b> <em>Hole</em> and select the relation <b>Skills</b>. Click the<img src="plan-16-black.png" alt="" class="inline"/> [processplanstructuredtext] button on the tool bar. Go to the properties view and name the new skill <em>MakeAHole</em>. We can leave the other skill details for now and come back to them later.</p>
 <div class="image">
 <img src="Example1_Config5.png" alt="" width="400"/>
 </div>
-<p>The <em>DrillBit</em> by itself cannot make a hole since it cannot rotate nor fixate. Therefore, it must utilise another resource, a drill station of some kind. To be able to interact with a drill station we need another <b>interface</b>. Let us, therefore, create a new <b>interface</b> named <em>Chuck_B10</em> on the resource. Remember that the <em>DrillBit</em> agent knows the position of the hole through the first interface but cannot make use of it. Therefore, the hole position must be transferred to the drill. For that reason, add two <b>Interface variables</b> to the <em>Chuck_B10</em> interface namely, x and y. The <em>DrillBit</em> agent is now configured. It is now possible to create many drill bits in the same way representing different chucks or hole diameters. Our configuration can now be visualised in a figure.</p>
+ <p>The <em>DrillBit</em> by itself cannot make a hole since it cannot rotate nor fixate. Therefore, it must utilise another resource, a drill station of some kind. To be able to interact with a drill station we need another <b>interface</b>. Let us, therefore, create a new <b>interface</b> named <em>Chuck_B10</em> on the resource. Remember that the <em>DrillBit</em> agent knows the position of the hole through the first interface but cannot make use of it. Therefore, the hole position must be transferred to the drill. For that reason, add two <b>Interface variables</b> to the <em>Chuck_B10</em> interface namely, x and y. The <em>DrillBit</em> agent is now configured. It is now possible to create many drill bits in the same way representing different chucks or hole diameters. Our configuration can now be visualised in a figure.</p>
 <div class="image">
 <img src="Example1_Config7.png" alt="" width="400"/>
 <div class="caption">
 Blue are the resource agent and green are the interfaces on our agent. The red is the skill on interface. The dashed lines represents the information flow on the interfaces.</div></div>
-<p>This figure can also be viewed in CMAS using the Schema Viewer. The Schema Viewer visualizes all agents and their interfaces, and for part agents it also displays their goals. Compatible interfaces between agents are represented by connecting lines.</p>
+ <p>This figure can also be viewed in CMAS using the Schema Viewer. The Schema Viewer visualizes all agents and their interfaces, and for part agents it also displays their goals. Compatible interfaces between agents are represented by connecting lines.</p>
 <div class="image">
 <img src="Example1_SchemaView1.png" alt="" width="200"/>
 <div class="caption">
 You can change how the Schema Viewer visualize your model using the [Show] drop-down menu. Selecting [Show folder or selection content] updates the view to reflect the current selection.</div></div>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
 Resource Agent 2 - Drill Station</h1>
 <p>Now create a drill station as a <b>Resource Agent</b> with a compatible interface to our drill bit <em>Chuck_B10</em> with two <b>Interface variables</b> named x and y. Also, create an empty skill named <em>Drill</em> on the same <b>interface</b>.</p>
 <dl class="section note"><dt>Note</dt><dd>This chain of agents with matching interfaces is an important key to flexibility. It is now possible to duplicate resources or replace resources as long as they are compatible with each other (i.e. compatible interfaces). We will see later how this work.</dd></dl>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md41"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
 Part Agent - NameTag</h1>
 <p>Now when the resources are ready the next step is to create a <b>Part agent</b> that will be the virtual representation of the product, name tag. To add a part agent select the root in the modelling tree and press the<img src="product-16-blue.png" alt="" class="inline"/> [part] button in the tool bar. Change the name to <em>NameTag</em> for our new part.</p>
 <p>On the <b>Part agent</b> we need to create four holes each hole will be expressed as a <b>Goal</b>. A <b>Goal</b> is something a <b>Part agent</b> will try to fulfil by utilising <b>Process plans</b> and/or <b>Skills</b>. To add a <b>Goal</b> expand the <b>Part agent</b> in the modelling view and select the relation <b>Goals</b> and click the<img src="goal-16.png" alt="" class="inline"/> [goal] button on the tool bar. Change the name of the new <b>Goal</b> to <em>Hole1</em>. To reach the goal we need to name a good <b>Process plans</b>. To do this select the button [...] behind the ProcessPlanName to get a list of available process plans and select <em>MakeAHole</em>. Now we have a <b>Goal</b> to get a hole but we also need to give information on where we want the hole.</p>
@@ -173,7 +188,7 @@ Part Agent - NameTag</h1>
 <div class="image">
 <img src="Example1_Config6.png" alt="" height="400"/>
 </div>
-<p>To make unique positions for each hole change the x and y variables for goal 2, 3 and 4 to:</p>
+ <p>To make unique positions for each hole change the x and y variables for goal 2, 3 and 4 to:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Goal  </th><th class="markdownTableHeadNone">x  </th><th class="markdownTableHeadNone">y  </th></tr>
@@ -186,23 +201,23 @@ Part Agent - NameTag</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Hole4  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">10  </td></tr>
 </table>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
 Process Plans</h1>
 <p>A <b>Process plan</b> is a description on how to reach goals. <b>Process plans</b> can be created on many different levels but for now let's focus on the part <em>NameTag</em>. Select the <em>NameTag</em> in the modelling view and in the properties view you can open the <b>ProcessPlan</b> editor by pressing [Edit].</p>
 <p>A new editor will open.</p>
 <div class="image">
 <img src="Example1_Config6_2.png" alt="" height="600"/>
 </div>
-<p>The start and the end of the <b>ProcessPlan</b> is indicated in the editor. It is now possible to drag the <b>Goals</b> from the goal view in to the editor. However, since there is no specific order of the 4 holes we can say to the system that any order is valid. To do this drag the <b>Parallel</b> statement from the statement view and drop it on the start statement. The parallel statement will then be inserted after the start statement.</p>
+ <p>The start and the end of the <b>ProcessPlan</b> is indicated in the editor. It is now possible to drag the <b>Goals</b> from the goal view in to the editor. However, since there is no specific order of the 4 holes we can say to the system that any order is valid. To do this drag the <b>Parallel</b> statement from the statement view and drop it on the start statement. The parallel statement will then be inserted after the start statement.</p>
 <div class="image">
 <img src="Example1_Config6_3.png" alt="" height="600"/>
 </div>
-<p>The <b>Parallel</b> statement is now visible as some parallel lines. Now drag each <em>Goal</em> in the goal list and drop them on the top line of the <b>Parallel</b> statement.</p>
+ <p>The <b>Parallel</b> statement is now visible as some parallel lines. Now drag each <em>Goal</em> in the goal list and drop them on the top line of the <b>Parallel</b> statement.</p>
 <div class="image">
 <img src="Example1_Config6_4.png" alt="" height="600"/>
 </div>
-<p>The editor now shows all 4 goals in parallel. It is also possible to see and change the name of each goal and the interface name and the requested process plan name in the editor. Now close the editor.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+ <p>The editor now shows all 4 goals in parallel. It is also possible to see and change the name of each goal and the interface name and the requested process plan name in the editor. Now close the editor.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
 Skills</h1>
 <p>We also need to define the <b>skill</b> for <em>MakeAHole</em> on the <em>DrillBit</em> agent. To do this select the skill <em>MakeAHole</em> in the modelling view and in the properties view press the button Actions. The process plan for the <b>skill</b> is now visible, this is a Structure Text process plan. We now have the flexibility to describe in Structure Text what we want to achieve. This is an alternative to the <b>Goal</b> oriented process plan used for the part.</p>
 <div class="fragment"><div class="line">Program Processplan;</div>
@@ -240,25 +255,25 @@ You can now close the editor for the skill <em>MakeAHole</em>.</p>
 <div class="line">function onRun() : integer;</div>
 <div class="line">begin</div>
 <div class="line">    // Add actions here</div>
-<div class="line">    writeln(&#39;Will drill a hole at position &#39;, Interface.x, &#39; &#39;, Interface.y);</div>
+<div class="line">    writeln(&#39;Will make a hole at position &#39;, Interface.x, &#39; &#39;, Interface.y);</div>
 <div class="line">    </div>
 <div class="line">    // Return value - running, done, failed or interrupted </div>
 <div class="line">    onRun:=processplan.done;</div>
 <div class="line">end.</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
 Deployment</h1>
 <p>Our configuration should now look something like this and this is now our flexible control system.</p>
 <div class="image">
 <img src="Example1_Config4.png" alt="" width="600"/>
 <div class="caption">
 Blue are agents and green are interfaces on agents. The red are skills on interfaces are our process plans. The dashed lines represents the information flow.</div></div>
-<p>We are now ready to test our configuration in the runtime environment. By pressing the<img src="play-16-green.png" alt="" class="inline"/> [Run] button on the tool bar (first switch tab to Run), instances of our configuration will be transfered to the runtime environment. A new runtime tree viewer will open to visualise the runtime environment. The tree is divided in four different areas the first is called <em>Depot</em>. This is an area where agents that are ready to be deployed will remain until they are deployed manually, automatically by CMAS or by user logic.</p>
+ <p>We are now ready to test our configuration in the runtime environment. By pressing the<img src="play-16-green.png" alt="" class="inline"/> [Run] button on the tool bar (first switch tab to Run), instances of our configuration will be transfered to the runtime environment. A new runtime tree viewer will open to visualise the runtime environment. The tree is divided in four different areas the first is called <em>Depot</em>. This is an area where agents that are ready to be deployed will remain until they are deployed manually, automatically by CMAS or by user logic.</p>
 <dl class="section note"><dt>Note</dt><dd>CMAS can be configured to automatically deploy all resource agents at runtime by setting the <b>DeployResourcesOnStart</b> option to <b>true</b> in the <b>Preferences</b> viewer. If this option is enabled, your <em>DrillBit</em> and <em>DrillStation</em> agents will appear in the Running folder after start.</dd></dl>
 <div class="image">
 <img src="Example1_Deployment1.png" alt="" width="300"/>
 <div class="caption">
 Runtime viewer with our agents in the depot.</div></div>
-<p>We are now ready to deploy our agents and can do that by pressing the [Deploy all] button in the runtime view. If you want to deploy each agent individually right click on the agent a chose deploy or make use of the main tool bar. When an agent is deployed it will move to the <em>Running</em> area. When a <b>part</b> agent is deployed and move to the <em>Running</em> area a new part is generated in the <b>Depot</b> ready to be deployed.</p>
+ <p>We are now ready to deploy our agents and can do that by pressing the [Deploy all] button in the runtime view. If you want to deploy each agent individually right click on the agent a chose deploy or make use of the main tool bar. When an agent is deployed it will move to the <em>Running</em> area. When a <b>part</b> agent is deployed and move to the <em>Running</em> area a new part is generated in the <b>Depot</b> ready to be deployed.</p>
 <dl class="section note"><dt>Note</dt><dd>If you get a compiler error you must go back to the configuration and correct the error. To test again you must restart the runtime environment.</dd></dl>
 <p>In bottom of CMAS you should have a console window that display user outputs from agents. With our <em>writeln</em> call inside the skill <em>Drill</em> we should now be able to see that the drill will produce 4 holes. When a part agent has reached all goals it will be moved to the <em>Finished</em> or <em>Failed</em> area depending on the result. You can expand the <em>Finished</em> area to see the part and check that all goals has become ready and green.</p>
 <p>It is now possible to produce as many name tags as desired by deploying new <em>NameTag</em> agents with the<img src="deploy-all-16.png" alt="" class="inline"/> [Deploy all] button. To stop the runtime environment press the<img src="stop-16-red.png" alt="" class="inline"/> [Stop] button.</p>
@@ -267,7 +282,7 @@ Runtime viewer with our agents in the depot.</div></div>
 <img src="Example1_Result.png" alt="" height="600"/>
 <div class="caption">
 The console print out and the history log.</div></div>
-<p>Of course it is possible to add print outs for other activities to see what´s going on. Print outs is one way to see activities in the system. An example of the process plan <em>GetHole</em> with print outs: </p><div class="fragment"><div class="line">Program ProcessplanMakeAHole;</div>
+ <p>Of course it is possible to add print outs for other activities to see what´s going on. Print outs is one way to see activities in the system. An example of the process plan <em>GetHole</em> with print outs: </p><div class="fragment"><div class="line">Program ProcessplanMakeAHole;</div>
 <div class="line"> </div>
 <div class="line">abstract aDrillResource : interface;</div>
 <div class="line"> </div>
@@ -281,7 +296,51 @@ The console print out and the history log.</div></div>
 <div class="line">    // Return value - running, done, failed or interrupted </div>
 <div class="line">    onRun:=processplan.done;</div>
 <div class="line">end.</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+Countersink</h1>
+<p>Now that the model is working and we can successfully drill holes, we will extend the system by adding a <em>Countersink</em> resource. This example illustrates one of the main strengths of CMAS: existing models can be extended with new resources while reusing most of the existing configuration. To create a countersink tool, select the <em>DrillBit</em> resource in the modelling tree, right-click, and choose <em>Duplicate</em>. A copy of the resource will be created. Rename the new resource to <em>Countersink</em> and update the description accordingly.</p>
+<p>Because a countersink operation uses the same drilling station and requires similar positioning information, we can reuse most of the existing configuration. The duplicated resource will already contain the required interfaces and variables. The only change required is to rename the skill. Select the skill <em>MakeAHole</em> on the new <em>Countersink</em> resource and rename it to <em>Countersink</em>. The process plan can remain unchanged, as it will still utilize the compatible Drill skill on the DrillStation resource. Or if you want to see when the <em>Countersink</em> skill is used you can add a <em>write()</em> statement as shown here.</p>
+<div class="fragment"><div class="line">Program ProcessplanCountersinkAHole;</div>
+<div class="line"> </div>
+<div class="line">abstract aDrillResource : interface;</div>
+<div class="line"> </div>
+<div class="line">function onRun() : integer;</div>
+<div class="line">begin</div>
+<div class="line">    // Add actions here</div>
+<div class="line">    write(&#39;Countersink &#39;);</div>
+<div class="line">    aDrillResource.Drill();</div>
+<div class="line">    </div>
+<div class="line">    // Return value - running, done, failed or interrupted </div>
+<div class="line">    onRun:=processplan.done;</div>
+<div class="line">end.</div>
+</div><!-- fragment --><p>The model now contains two different resources:</p><ul>
+<li><em>DrillBit</em> for creating holes.</li>
+<li><em>Countersink</em> for chamfering the edges of existing holes.</li>
+</ul>
+<p>The next step is to update the part process so that each hole is countersunk after drilling. Select all four goals of the <em>NameTag</em> part (Hole1 to Hole4) in the modelling tree. Right-click and select Duplicate. Four additional goals will be created.</p>
+<p>Rename the new goals to: Countersink1 to Countersink4. You can do this by selecting all four new goals and right-click and select rename. Give the name Countersink (without any number) and CMAS will then number them 1 to 4.</p>
+<p>For each of the new goals:</p><ul>
+<li>Change the ProcessPlanName property from MakeAHole to Countersink.</li>
+<li>Keep the same interface (Hole).</li>
+<li>Keep the same position variables (x and y) and diameter values as the corresponding drilling goal.</li>
+</ul>
+<p>Open the process plan for the NameTag part again. The newly created goals can now be added to the process plan. One possible approach is to place all four countersink goals after the drilling operation sequence. In this case, all holes are drilled first, and the countersinking operations are performed afterwards.</p>
+<div class="image">
+<img src="Example1_GoalChartCountersink.png" alt="" height="600"/>
+<div class="caption">
+The updated process plan for the part agent.</div></div>
+ <p>Another approach is to pair each drilling operation with its corresponding countersink operation:</p>
+<p>Hole1 -&gt; Countersink1</p>
+<p>Hole2 -&gt; Countersink2</p>
+<p>Hole3 -&gt; Countersink3</p>
+<p>Hole4 -&gt; Countersink4</p>
+<p>However, this approach requires a tool change after each hole is completed and frequent tool changes typically increase the overall cycle time. Both approaches are valid. Once deployed, the system will automatically negotiate and select the appropriate resource for each goal. Goals requesting <em>MakeAHole</em> will use a <em>DrillBit</em> resource, while goals requesting <em>Countersink</em> will use a <em>Countersink</em> resource. Since both resources use compatible interfaces and the same drill station, the overall model remains flexible and can easily be extended with additional tooling in the future.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+Expanding the model further</h1>
+<p>We have now seen how to create a basic CMAS model consisting of a drilling station, a drill bits, a countersink tool, and a part representing the name tag. The model can easily be extended to accommodate additional resources and product variants. For example, multiple drill bits with different dimensions can be added to the model, allowing the system to select the appropriate tool depending on the requirements of each drilling operation.</p>
+<p>Similarly, additional part types can be introduced. For example, we could easily define another type of name tag that requires only two holes, but with larger diameters. This would require different drill bits and a corresponding set of goals and process plans.</p>
+<p>The same basic model can therefore support the manufacturing of different products without having to redesign the entire system. New resources, tools, and product variants can be introduced by extending the existing model. This illustrates how CMAS supports flexible manufacturing through modular modelling, where resources and production requirements can be combined and reconfigured to accommodate different products and manufacturing needs.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
 Errors</h1>
 <p>Sometimes, identifying errors or mistakes in the model can be challenging, as they are typically discovered during runtime. If you encounter a compiler error (such as a mistake in a Structured Text skill), try following the prompts in the dialog boxes. These will guide you to the correct editor and highlight the line that caused the error. Additionally, note that the editor will display a red underline to help you identify errors as you code.</p>
 <p>In some cases, you may see multiple error dialogs due to a single mistake. As in this example, the primary error is a missing semicolon (;) at the end of the statement on line 6 in the <b>ProcessPlanDrill</b> program. However, when the <b>ProcessPlanMakeAHole</b> attempts to use the skill, it will also fail due to the problem to execute the skill.</p>
@@ -289,16 +348,32 @@ Errors</h1>
 <img src="Example1_error1.png" alt="" height="600"/>
 <div class="caption">
 Error messages.</div></div>
-<p>Another common issue is when nothing happens after deploying all your agents. To troubleshoot and see what is happening in the system, you can open the <b>Agent Thread</b> viewer. <br  />
+ <p>Another common issue is when nothing happens after deploying all your agents. To troubleshoot and see what is happening in the system, you can open the <b>Agent Thread</b> viewer. <br  />
 </p>
 <p>This viewer shows the negotiation status for all agents. In this example, you can observe that the busy <b>ProcessPlanMakeAHole</b> on the <b>Hole</b> interface of the <b>DrillBit</b> resource is unable to find any matching interfaces during the negotiation process.</p>
 <div class="image">
 <img src="Example1_error2.png" alt="" height="600"/>
 <div class="caption">
 Agent thread viewer.</div></div>
+ <h2 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+Verification</h2>
+<p>Another way to identify potential configuration errors is to use <b>Project Verification</b>. To perform a project verification, switch the console view to <b>Verification</b> and click the <b>Verify Project</b> button. Or use the <b>Verification</b> tool bar tab to use <b>Verify Project</b>.</p>
+<p>CMAS will compile the project's code and analyse the configuration to identify potential errors. The verification process does not execute the code or start the system. This allows many errors to be detected during the modelling phase, before the system is deployed or executed. However, some checks have limitations, particularly when dealing with complex or abstract interfaces that depend on runtime information. For example, interface variables that depend on external signals are only updated during runtime.</p>
+<p>Once verification is complete, expand the results to inspect the detected issues. In the example below, the verification identifies an issue with the NameTag agent's Hole1 goal. The goal accesses a DrillBit, which in turn uses an abstract interface to access a DrillStation. However, CMAS cannot find any compatible interfaces on available resources to fulfil this requirement. This indicates that the DrillBit cannot establish the required connection to a DrillStation.</p>
+<div class="image">
+<img src="verification.png" alt="" width="800"/>
+<div class="caption">
+Verification of project.</div></div>
+ <h3 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+Verify Interface in model viwer</h3>
+<p>It is also possible to verify an individual interface directly. Select the desired interface in the model viewer, right-click to open the context menu, and choose <b>Verify Interface</b>. CMAS will then display a list of all compatible interfaces, allowing you to inspect which resources can satisfy the selected interface requirements.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+Schema viewer</h3>
 <p>To check interface compatibility, you can use the <b>Schema</b> viewer. At the top of the <b>Schema</b> viewer, change the <b>Show</b> dropdown menu to <b>Show folder or selection content</b>. Then, select the agent you want to check. The schema viewer will display the agent, and all compatible agents will be connected by lines. If any connections are missing, it indicates a problem with the interfaces. For compatibility, the interfaces must match in both name and variables.</p>
-<p>It is also possible to select a specific interface in the model viewer. Right-click on the interface to open the context menu and choose <b>Verify Interface</b>. This will display a list of all compatible interfaces.</p>
-<p>Another way to check for errors is by using <b>Project Verification</b>. Change the console view to <b>Verification</b> and click the <b>Verify Project</b> button. CMAS will then attempt to detect any possible errors. Note that, since we are not running the system, it can be challenging to check complex, abstract interfaces during the modeling phase. E.g, interface variables are only updated during runtime if they are depend on external signals. </p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+Verify IDs</h3>
+<p>Reusing IDs across different entities can lead to unpredictable behaviour and errors. CMAS provides a function to check for duplicate IDs throughout the project. To verify the IDs, open the <b>Verification</b> tab in the main toolbar and select <b>Verify IDs</b>. CMAS will list all entities that share the same ID.</p>
+<p>If the list is empty, all IDs in the project are unique. If duplicate IDs are found, they can be automatically resolved by clicking the <b>Generate Unique IDs</b> button. CMAS will assign new unique IDs to the affected entities. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
@@ -313,7 +388,7 @@ Agent thread viewer.</div></div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="examples_page.html">CMAS Examples</a></li>
+    <li class="navelem"><a href="index.html">CMAS Main Page</a></li><li class="navelem"><a href="examples_page.html">CMAS Examples</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
   </ul>
 </div>

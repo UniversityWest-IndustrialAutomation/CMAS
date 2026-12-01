@@ -265,6 +265,7 @@ onManaged</h2>
 <li>FAILED – The part agent is considered to have failed and will be undeployed to the Failed state.</li>
 <li>RUNNING – The part agent remains in the running state, and onManaged() will be called again to handle the next step.</li>
 </ul>
+<dl class="section note"><dt>Note</dt><dd>The default goal-chart mechanism provides a powerful and flexible way to define agent behavior. It supports parallel execution flows, dependencies between goals, and the execution of actions, allowing complex behaviors to be modelled graphically. The goal chart is generally the preferred approach and is often more capable than implementing custom behavior in onManaged(). Only use onManaged() when it fits the purpose.</dd></dl>
 <p>The following example demonstrates a simple implementation where onManaged() attempts to fulfill all goals sequentially, following the order in which they appear in the modelling tree. onManaged should return processplan.done. Note: In the example, all goals are processed within a single loop. Therefore, DONE should be returned once the loop has completed, indicating that the part agent has finished its work.</p>
 <div class="fragment"><div class="line">Program Part;</div>
 <div class="line"> </div>
@@ -279,16 +280,16 @@ onManaged</h2>
 <div class="line"> </div>
 <div class="line">function onManaged() : integer;</div>
 <div class="line">begin</div>
-<div class="line">    // Get the goal relation</div>
+<div class="line">    // Get the goal relation and map it to our array Goals</div>
 <div class="line">    if not getrelation(this.ID, Goals, &#39;Goals&#39;) then</div>
 <div class="line">        error(&#39;Unable to map Goals&#39;);</div>
 <div class="line">    </div>
-<div class="line">    // For each goal for the part agent</div>
+<div class="line">    // For each goal in the array for the part agent</div>
 <div class="line">    foreach item in Goals do</div>
 <div class="line">    begin</div>
 <div class="line">        // Check if goal should be solved</div>
 <div class="line">        if not item.Failed AND not item.Fulfilled then  begin</div>
-<div class="line">            // Remove any demand of skills and add our new demand</div>
+<div class="line">            // Remove any demand of skills and add our new demand to the abstract interface</div>
 <div class="line">            resource.clearfunctions();</div>
 <div class="line">            abstractaddfunction(resource, item.processplanname);</div>
 <div class="line"> </div>
@@ -311,10 +312,11 @@ onManaged</h2>
 <div class="line">end.</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 Preconditions</h1>
-<p>Precondition functions are boolean expressions used to determine when an agent should transition from its current state to a new one. They are written in Structured Text and evaluated continuously during execution.</p>
+<p>The precondition functions, <a class="el" href="#activate">activate</a>, <a class="el" href="#failed">failed</a> and <a class="el" href="#deactivate">deactivate</a>, are boolean expressions used to determine when an agent should transition from its current state to a new one. They are written in Structured Text and evaluated continuously during execution.</p>
 <h2 class="doxsection"><a class="anchor" id="activate"></a>
 Activate</h2>
 <p>If the agent is in the Depot state and Activate returns true the agent will be deployed.</p>
+<dl class="section warning"><dt>Warning</dt><dd>If Activate() always returns true for a part agent, CMAS will continuously create and deploy new part agents as fast as possible. This can lead to excessive resource consumption and eventually make the system unresponsive.</dd></dl>
 <div class="fragment"><div class="line">Program Resource;</div>
 <div class="line"> </div>
 <div class="line">function Activate():boolean;</div>
